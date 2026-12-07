@@ -1,6 +1,9 @@
 <?php
+session_start();
 
 require_once "koneksi.php";
+require_once "auth.php";
+
 $sql = "SELECT * FROM anggota ORDER BY id DESC";
 $hasil = mysqli_query($koneksi, $sql);
 $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
@@ -17,6 +20,12 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
 </head>
 <body>
     <h1>Data Anggota Perpustakaan</h1>
+    <a href="form_anggota.php">Tambah Anggota</a>
+
+    <form action="logout.php" method="POST" style="display:inline;" onsubmit="return confirm('yakin ingin logout?')">
+        <button type="submit">Logout</button>
+    </form>
+
     <p>Jumlah anggota: <?php echo $jumlah; ?></p>
     <table border=1>
         <tr>
